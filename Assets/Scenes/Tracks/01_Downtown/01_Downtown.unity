@@ -19960,63 +19960,63 @@ PrefabInstance:
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[0]'
       value: 
-      objectReference: {fileID: 1015933706}
+      objectReference: {fileID: 1479841570}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[1]'
       value: 
-      objectReference: {fileID: 721974609}
+      objectReference: {fileID: 520188955}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[2]'
       value: 
-      objectReference: {fileID: 1836618321}
+      objectReference: {fileID: 1435078197}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[3]'
       value: 
-      objectReference: {fileID: 108871397}
+      objectReference: {fileID: 920264607}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[4]'
       value: 
-      objectReference: {fileID: 1351486530}
+      objectReference: {fileID: 1508673920}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[5]'
       value: 
-      objectReference: {fileID: 944376262}
+      objectReference: {fileID: 1107688978}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[6]'
       value: 
-      objectReference: {fileID: 1479841570}
+      objectReference: {fileID: 1636687802}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[7]'
       value: 
-      objectReference: {fileID: 520188955}
+      objectReference: {fileID: 2032209853}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[8]'
       value: 
-      objectReference: {fileID: 1435078197}
+      objectReference: {fileID: 1084912148}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[9]'
       value: 
-      objectReference: {fileID: 920264607}
+      objectReference: {fileID: 1015933706}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[10]'
       value: 
-      objectReference: {fileID: 1508673920}
+      objectReference: {fileID: 721974609}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[11]'
       value: 
-      objectReference: {fileID: 1107688978}
+      objectReference: {fileID: 1836618321}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[12]'
       value: 
-      objectReference: {fileID: 1636687802}
+      objectReference: {fileID: 108871397}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[13]'
       value: 
-      objectReference: {fileID: 2032209853}
+      objectReference: {fileID: 1351486530}
     - target: {fileID: 5030594568072011023, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: 'm_Checkpoints.Array.data[14]'
       value: 
-      objectReference: {fileID: 1084912148}
+      objectReference: {fileID: 944376262}
     - target: {fileID: 6106337461519516019, guid: 0589e95cfd6a35f4791f694363081841, type: 3}
       propertyPath: m_Name
       value: RaceManager
@@ -32443,12 +32443,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1015933705}
-  - {fileID: 721974608}
-  - {fileID: 1836618320}
-  - {fileID: 108871396}
-  - {fileID: 1351486529}
-  - {fileID: 944376261}
   - {fileID: 1479841569}
   - {fileID: 520188954}
   - {fileID: 1435078196}
@@ -32458,6 +32452,12 @@ Transform:
   - {fileID: 1636687801}
   - {fileID: 2032209852}
   - {fileID: 1084912147}
+  - {fileID: 1015933705}
+  - {fileID: 721974608}
+  - {fileID: 1836618320}
+  - {fileID: 108871396}
+  - {fileID: 1351486529}
+  - {fileID: 944376261}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2031086204

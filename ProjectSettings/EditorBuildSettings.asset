@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/PersistentScene.unity
     guid: a504873a89aaf434f989c53980fc1c1d
   - enabled: 1
-    path: Assets/Scenes/Start.unity
+    path: Assets/Scenes/Deprecated/Start.unity
     guid: 1c86570035cd19f4495122946cb356c2
   - enabled: 1
     path: Assets/Scenes/Tracks/01_Downtown/01_Downtown.unity

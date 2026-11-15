@@ -26,6 +26,7 @@ public class Wheel : CarComponent
 
     private CarStatus m_CarStatus;
 
+    private Collider m_HitCollider;
     private float m_SteerAngle;
     private float m_MotorTorque;
     private float m_BrakeTorque;
@@ -277,9 +278,14 @@ public class Wheel : CarComponent
 
     private WheelSurfaceData GetSurfaceData(WheelHit hit)
     {
-        if (hit.collider.TryGetComponent(out GroundSurface groundSurface))
+        if (hit.collider != m_HitCollider)
         {
-            return groundSurface.SurfaceData;
+            m_HitCollider = hit.collider;
+            
+            if (m_HitCollider.TryGetComponent(out GroundSurface groundSurface))
+            {
+                return groundSurface.SurfaceData;
+            }
         }
 
         return null;

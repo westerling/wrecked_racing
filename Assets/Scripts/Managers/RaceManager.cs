@@ -599,7 +599,7 @@ public class RaceManager : MonoBehaviour
 
         var checkpoints = TrackInformationManager.Current.Checkpoints;
 
-        for (var i = checkpoints.Length - 1; i >= 0; i--)
+        for (int i = 0; i < checkpoints.Length; i++)
         {
             if (checkpoints[i].TryGetComponent(out StartCheckpoint _))
             {
@@ -607,6 +607,15 @@ public class RaceManager : MonoBehaviour
                 return;
             }
         }
+
+        //for (var i = checkpoints.Length - 1; i >= 0; i--)
+        //{
+        //    if (checkpoints[i].TryGetComponent(out StartCheckpoint _))
+        //    {
+        //        m_StartCheckpoint = checkpoints[i];
+        //        return;
+        //    }
+        //}
 
         Debug.LogError("No previous start checkpoint found");
     }

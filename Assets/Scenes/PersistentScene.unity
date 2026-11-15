@@ -1497,6 +1497,7 @@ MonoBehaviour:
   m_Cars:
   - {fileID: 8323597071206408131, guid: 64577fdeba33c17428f8ee4467a9b11d, type: 3}
   - {fileID: 8323597071206408131, guid: 73c7d52a97890394c916daa8cb21a5a1, type: 3}
+  - {fileID: 8323597071206408131, guid: 053aaa43ca81a3b48bf43cbed9094545, type: 3}
   m_Tracks:
   - m_TrackName: Downtown
     m_TrackDescription: Between skrapers
