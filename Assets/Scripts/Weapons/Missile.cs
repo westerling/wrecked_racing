@@ -130,7 +130,7 @@ public abstract class Missile : Ammunition
 
             if (hit.TryGetComponent(out Health health))
             {
-                health.Damage(29);
+                health.Damage(29, explosionPos);
             }
         }
 

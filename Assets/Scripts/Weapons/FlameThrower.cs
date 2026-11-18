@@ -59,7 +59,7 @@ public class FlameThrower : Weapon
 
                 if (hit.collider.TryGetComponent(out Health health))
                 {
-                    health.Damage(10);
+                    health.Damage(10, hit.point);
                 }
             }
         }

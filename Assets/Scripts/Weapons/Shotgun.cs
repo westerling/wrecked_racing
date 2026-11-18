@@ -36,7 +36,7 @@ public class Shotgun : Weapon
 
                     if (hit.collider.gameObject.TryGetComponent(out Health health))
                     {
-                        health.Damage(2f);
+                        health.Damage(2f, hit.point);
                     }
                 }
             }

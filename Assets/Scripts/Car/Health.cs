@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Health : CarComponent
 {
     public event Action<CarStatus, PlayerCar> CarHealthStatus;
     public event Action<float, float> CarHealthChanged;
+    public event Action<CarDamageZone, float> DamageZoneHealthChanged;
 
     [Header("Sounds")]
     [SerializeField]
@@ -13,7 +16,10 @@ public class Health : CarComponent
     private CarStatus m_CarStatus;
 
     private float m_HealthPoints;
+    private float m_DamageZoneHealthPoints;
 
+    private readonly Dictionary<CarDamageZone, float> m_DamageZones = new Dictionary<CarDamageZone, float>();
+    
     public float HealthPoints
     {
         get => m_HealthPoints;
@@ -25,19 +31,45 @@ public class Health : CarComponent
         base.Awake();
     }
 
-    public void Damage(float amount)
+    public void Damage(float amount, Vector3 hitPosition)
     {
+        var zone = GetDamageZone(hitPosition);
+
+        Debug.Log(zone);
         HealthPoints -= amount;
         var healthRatio = HealthPoints / Car.Stats.HealthPoints;
         CarHealthChanged?.Invoke(HealthPoints, healthRatio);
+        
+        m_DamageZones[zone] -= amount;
+
+        DamageZoneHealthChanged?.Invoke(zone, m_DamageZones[zone] / m_DamageZoneHealthPoints);
         CheckDamage();
+    }
+
+    public CarDamageZone GetDamageZone(Vector3 hitPosition)
+    {
+        Vector3 localHitPosition = transform.InverseTransformPoint(hitPosition);
+
+        if (Mathf.Abs(localHitPosition.z) > Mathf.Abs(localHitPosition.x))
+        {
+            return localHitPosition.z > 0
+                ? CarDamageZone.Front
+                : CarDamageZone.Rear;
+        }
+
+        return localHitPosition.x > 0
+            ? CarDamageZone.Right
+            : CarDamageZone.Left;
     }
 
     public void ResetHealth()
     {
         HealthPoints = Car.Stats.HealthPoints;
+        m_DamageZoneHealthPoints = Car.Stats.HealthPoints / 2;
         m_CarStatus = CarStatus.Active;
         CarHealthChanged?.Invoke(HealthPoints, 1);
+
+        ResetZones();
 
         if (Car is PlayerCar playerCar)
         {
@@ -45,6 +77,20 @@ public class Health : CarComponent
         }
     }
 
+    private void ResetZones()
+    {
+        if (m_DamageZones.Any())
+        {
+            m_DamageZones.Clear();
+        }
+
+        foreach (var damageZone in (CarDamageZone[])Enum.GetValues(typeof(CarDamageZone)))
+        {
+            m_DamageZones.Add(damageZone, m_DamageZoneHealthPoints);
+            DamageZoneHealthChanged?.Invoke(damageZone, 1);
+        }
+    }
+        
     private void CheckDamage()
     {
         if (m_CarStatus == CarStatus.Active)

@@ -36,7 +36,7 @@ public class OilSpill : Ammunition
 
         m_LifeTime += Time.deltaTime;
 
-        if (m_LifeTime > 60f)
+        if (m_LifeTime > 120f)
         {
             m_IsDeactivating = true;
             StartCoroutine(DeactivateRoutine());
@@ -58,7 +58,7 @@ public class OilSpill : Ammunition
 
         SetVerticies();
 
-        StartCoroutine(ScaleMeshTo(0.5f, 1f, 3f));
+        StartCoroutine(ScaleMeshTo(0.5f, 1f, 3f, true));
     }
 
     private void SetVerticies()
@@ -94,16 +94,22 @@ public class OilSpill : Ammunition
 
     private IEnumerator DeactivateRoutine()
     {
-        yield return ScaleMeshTo(1f, 0f, 3f);
+        yield return ScaleMeshTo(1f, 0f, 3f, false);
 
         Deactivate();
         m_IsDeactivating = false;
     }
 
-    private IEnumerator ScaleMeshTo(float startScale, float targetScale, float duration)
+    private IEnumerator ScaleMeshTo(
+    float startScale,
+    float targetScale,
+    float duration,
+    bool updateCollider)
     {
         var mesh = m_MeshFilter.mesh;
         var targetVertices = mesh.vertices;
+
+        m_MeshCollider.sharedMesh = null;
 
         var center = Vector3.zero;
 
@@ -136,7 +142,7 @@ public class OilSpill : Ammunition
             yield return null;
         }
 
-        m_MeshCollider.sharedMesh = null;
-        m_MeshCollider.sharedMesh = mesh;
+        if (updateCollider)
+            m_MeshCollider.sharedMesh = mesh;
     }
 }

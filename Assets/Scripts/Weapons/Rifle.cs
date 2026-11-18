@@ -28,7 +28,7 @@ public class Rifle : TargetWeapon
 
                 if (hit.collider.TryGetComponent(out Health health))
                 {
-                    health.Damage(8);
+                    health.Damage(8, hit.point);
                 }
             }
         }

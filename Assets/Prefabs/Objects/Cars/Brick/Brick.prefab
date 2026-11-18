@@ -1217,6 +1217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.32
   m_Mass: 42.7
+  m_DamageZone: 0
 --- !u!64 &3059792417836938638
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1258,6 +1259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.427
   m_Mass: 35.7
+  m_DamageZone: 3
 --- !u!64 &5858958350221827292
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1348,6 +1350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.782
   m_Mass: 32
+  m_DamageZone: 2
 --- !u!64 &353637547776917016
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1399,6 +1402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.782
   m_Mass: 32
+  m_DamageZone: 1
 --- !u!64 &4301861682498901695
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1440,6 +1444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.782
   m_Mass: 32
+  m_DamageZone: 1
 --- !u!64 &278911902390651343
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1481,6 +1486,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarPart
   m_Threshold: 0.782
   m_Mass: 32
+  m_DamageZone: 2
 --- !u!64 &5517248713372670148
 MeshCollider:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CarVisualsBase : CarComponent
@@ -17,7 +18,7 @@ public class CarVisualsBase : CarComponent
 
         foreach (var carPart in m_CarParts)
         {
-            carPart.SetupCarPart(transform, Car);
+            carPart.SetupCarPart(transform);
         }
     }
 
@@ -29,15 +30,18 @@ public class CarVisualsBase : CarComponent
         }
     }
 
-    private void OnCarlHealthChanged(float currentHealth, float currentHealthRatio)
+    private void OnDamageZoneHealthChanged(CarDamageZone zone, float currentHealthRatio)
     {
         foreach (var carPart in m_CarParts)
         {
-            if (!carPart.Detached)
+            if (carPart.DamageZone == zone)
             {
-                if (currentHealthRatio < carPart.Threshold)
+                if (!carPart.Detached)
                 {
-                    carPart.DetachComponent(true);
+                    if (currentHealthRatio < carPart.Threshold)
+                    {
+                        carPart.DetachComponent(true);
+                    }
                 }
             }
         }
@@ -47,7 +51,7 @@ public class CarVisualsBase : CarComponent
     {
         if (Car is PlayerCar playerCar)
         {
-            playerCar.Health.CarHealthChanged += OnCarlHealthChanged;
+            playerCar.Health.DamageZoneHealthChanged += OnDamageZoneHealthChanged;
             playerCar.Health.CarHealthStatus += OnCarlHealthStatusChanged;
         }
     }
@@ -64,7 +68,7 @@ public class CarVisualsBase : CarComponent
     {
         if (Car is PlayerCar playerCar)
         {
-            playerCar.Health.CarHealthChanged -= OnCarlHealthChanged;
+            playerCar.Health.DamageZoneHealthChanged -= OnDamageZoneHealthChanged;
             playerCar.Health.CarHealthStatus -= OnCarlHealthStatusChanged;
         }
     }

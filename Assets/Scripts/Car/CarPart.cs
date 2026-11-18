@@ -10,6 +10,9 @@ public class CarPart : MonoBehaviour
     [SerializeField]
     private float m_Mass;
 
+    [SerializeField]
+    private CarDamageZone m_DamageZone;
+
     private Vector3 m_StartPosition;
     private Quaternion m_StartRotation;
     private Vector3 m_StartScale;
@@ -31,8 +34,14 @@ public class CarPart : MonoBehaviour
         get => m_Threshold;
         private set => m_Threshold = value;
     }
+    
+    public CarDamageZone DamageZone
+    {
+        get => m_DamageZone;
+        private set => m_DamageZone = value;
+    }
 
-    public void SetupCarPart(Transform parentObject, Car car)
+    public void SetupCarPart(Transform parentObject)
     {
         SetStartTransform();
 

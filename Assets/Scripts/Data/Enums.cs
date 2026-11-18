@@ -219,3 +219,11 @@ public enum IconType
     Warning,
     Winning
 }
+
+public enum CarDamageZone
+{
+    Front,
+    Left,
+    Right,
+    Rear
+}

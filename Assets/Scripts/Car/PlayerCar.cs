@@ -114,7 +114,7 @@ public class PlayerCar : Car
 
             if (m_Timer >= 5)
             {
-                Health.Damage(float.MaxValue);
+                Health.Damage(float.MaxValue, transform.position);
                 m_Timer = 0;
             }
         }

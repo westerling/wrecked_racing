@@ -28,7 +28,7 @@ public class Water : MonoBehaviour
         {
             if (car is PlayerCar playerCar)
             {
-                playerCar.Health.Damage(float.MaxValue);
+                playerCar.Health.Damage(float.MaxValue, playerCar.transform.position);
             }
         }
     }

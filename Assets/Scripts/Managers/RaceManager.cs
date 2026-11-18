@@ -325,7 +325,7 @@ public class RaceManager : MonoBehaviour
 
         foreach (var inactiveCar in inactiveCars)
         {
-            inactiveCar.Health.Damage(float.MaxValue);
+            inactiveCar.Health.Damage(float.MaxValue, inactiveCar.transform.position);
         }
     }
 
