@@ -15,8 +15,15 @@ public abstract class Missile : Ammunition
     [Header("Blast")]
     [SerializeField]
     private float m_Radius = 5f;
+
+    [SerializeField]
+    private float m_MaxDamage = 50;
+
     [SerializeField]
     private float m_Power = 100000f;
+
+    [SerializeField]
+    private float m_UpwardsModifier = 5000f;
 
     [Header("Sounds")]
     [SerializeField]
@@ -110,29 +117,8 @@ public abstract class Missile : Ammunition
 
     protected virtual void Explode()
     {
-        var explosionPos = transform.position;
-        var colliders = Physics.OverlapSphere(explosionPos, m_Radius);
-
-        var explosion = FxPool.Current.GetPooledObjectOfType(ParticleType.Explosion_m);
-
-        if (explosion != null)
-        {
-            explosion.transform.position = explosionPos;
-            explosion.SetActive(true);
-        }
-
-        foreach (var hit in colliders)
-        {
-            if (hit.TryGetComponent<Rigidbody>(out var rigidbody))
-            {
-                rigidbody.AddExplosionForce(m_Power, explosionPos, m_Radius, 300f);
-            }
-
-            if (hit.TryGetComponent(out Health health))
-            {
-                health.Damage(29, explosionPos);
-            }
-        }
+        ExplosionHelper.Explode(transform, m_MaxDamage, m_Radius, m_Power, m_UpwardsModifier);
+        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
 
         if (m_RocketTrail != null)
         {
@@ -142,8 +128,6 @@ public abstract class Missile : Ammunition
             }
         }
 
-        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
-        
         MissileExploded?.Invoke(this);
         Deactivate();
     }

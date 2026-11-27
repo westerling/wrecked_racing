@@ -7,7 +7,13 @@ public class DrumBomb : Ammunition
     private float m_Radius = 8f;
 
     [SerializeField]
+    private float m_MaxDamage = 50;
+
+    [SerializeField]
     private float m_Power = 300000f;
+
+    [SerializeField]
+    private float m_UpwardsModifier = 5000f;
 
     [Header("Sounds")]
     [SerializeField]
@@ -34,33 +40,10 @@ public class DrumBomb : Ammunition
 
     protected virtual void Explode()
     {
-        var explosionPos = transform.position;
-        var colliders = Physics.OverlapSphere(explosionPos, m_Radius);
-
-        var explosion = FxPool.Current.GetPooledObjectOfType(ParticleType.Explosion_m);
-
-        if (explosion != null)
-        {
-            explosion.transform.position = explosionPos;
-            explosion.SetActive(true);
-        }
-
-        foreach (var hit in colliders)
-        {
-            if (hit.TryGetComponent<Rigidbody>(out var rigidbody))
-            {
-                rigidbody.AddExplosionForce(m_Power, explosionPos, m_Radius, 3000f);
-            }
-
-            if (hit.TryGetComponent(out Health health))
-            {
-                health.Damage(18, explosionPos);
-            }
-        }
+        ExplosionHelper.Explode(transform, m_MaxDamage, m_Radius, m_Power, m_UpwardsModifier);
+        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
 
         m_Active = false;
-
-        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
         Deactivate();
     }
 

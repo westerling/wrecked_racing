@@ -38,6 +38,11 @@ public class Shotgun : Weapon
                     {
                         health.Damage(2f, hit.point);
                     }
+
+                    if (hit.collider.gameObject.TryGetComponent(out ResettableExplodingObject explodingObject))
+                    {
+                        explodingObject.ActivateObject();
+                    }
                 }
             }
         }

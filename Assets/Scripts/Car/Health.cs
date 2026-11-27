@@ -33,22 +33,51 @@ public class Health : CarComponent
 
     public void Damage(float amount, Vector3 hitPosition)
     {
-        var zone = GetDamageZone(hitPosition);
+        var damageZone = GetDamageZone(hitPosition);
 
-        Debug.Log(zone);
+        UpdateHealth(amount);
+        UpdateDamageZone(damageZone, amount);
+
+        CheckDamage();
+    }
+
+    public void Damage(float maxDamage, float explosionRadius, float distance)
+    {
+        var distanceRatio = distance / explosionRadius;
+        var minDamage = maxDamage / 10;
+
+        var amount = Mathf.Lerp(maxDamage, minDamage, distanceRatio);
+
+        UpdateHealth(amount);
+
+        var damageZones = new List<CarDamageZone>(m_DamageZones.Keys);
+        
+        foreach (var damageZone in damageZones)
+        {
+            UpdateDamageZone(damageZone, amount);
+        }
+    }
+
+    private void UpdateHealth(float amount)
+    {
+        Debug.Log(amount);
+
         HealthPoints -= amount;
         var healthRatio = HealthPoints / Car.Stats.HealthPoints;
         CarHealthChanged?.Invoke(HealthPoints, healthRatio);
-        
-        m_DamageZones[zone] -= amount;
+    }
 
-        DamageZoneHealthChanged?.Invoke(zone, m_DamageZones[zone] / m_DamageZoneHealthPoints);
-        CheckDamage();
+    private void UpdateDamageZone(CarDamageZone damageZone, float amount)
+    {
+        m_DamageZones[damageZone] -= amount;
+
+        DamageZoneHealthChanged?.Invoke(damageZone, m_DamageZones[damageZone] / m_DamageZoneHealthPoints);
     }
 
     public CarDamageZone GetDamageZone(Vector3 hitPosition)
     {
-        Vector3 localHitPosition = transform.InverseTransformPoint(hitPosition);
+        Vector3 localHitPosition =
+            Car.CenterOfMass.InverseTransformPoint(hitPosition);
 
         if (Mathf.Abs(localHitPosition.z) > Mathf.Abs(localHitPosition.x))
         {

@@ -29,7 +29,7 @@ public class ResettableObject : MonoBehaviour
         }
     }
 
-    private void ResetObject()
+    protected virtual void ResetObject()
     {
         transform.position = startPosition;
         transform.rotation = startRotation;

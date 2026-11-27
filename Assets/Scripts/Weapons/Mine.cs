@@ -3,6 +3,19 @@ using UnityEngine;
 
 public class Mine : Ammunition
 {
+    [Header("Explosion")]
+    [SerializeField]
+    private float m_Radius = 10f;
+
+    [SerializeField]
+    private float m_MaxDamage = 50;
+
+    [SerializeField]
+    private float m_Power = 300000f;
+
+    [SerializeField]
+    private float m_UpwardsModifier = 50000f;
+
     [Header("Sounds")]
     [SerializeField]
     private Sound m_ExplosionSound;
@@ -16,7 +29,6 @@ public class Mine : Ammunition
     [SerializeField]
     private GameObject m_NeutralLight;
 
-    private float m_Radius = 10f;
     private float m_SafeTimer = 2f;
     private float m_FlashTimer = 1f;
     private bool m_Active = false;
@@ -40,6 +52,19 @@ public class Mine : Ammunition
                 m_FlashTimer = 1f;
             }
         }
+    }
+
+    public void ActivateMine()
+    {
+        if (!m_Active)
+        {
+            return;
+        }
+
+        ExplosionHelper.Explode(transform, m_MaxDamage, m_Radius, m_Power, m_UpwardsModifier);
+        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
+        
+        Deactivate();
     }
 
     public void PlaceMine()
@@ -69,47 +94,5 @@ public class Mine : Ammunition
         {
             ActivateMine();
         }
-    }
-
-    private void ActivateMine()
-    {
-        if (!m_Active)
-        {
-            return;
-        }
-
-        var explosionPos = transform.position;
-        var colliders = Physics.OverlapSphere(explosionPos, m_Radius);
-
-        var pooledObject = FxPool.Current.GetPooledObjectOfType(ParticleType.Explosion_m);
-
-        if (pooledObject != null)
-        {
-            pooledObject.transform.position = explosionPos;
-            pooledObject.SetActive(true);
-        }
-
-        foreach (var hit in colliders)
-        {
-            if (hit.TryGetComponent(out Rigidbody hitRigidBody))
-            {
-                hitRigidBody.AddExplosionForce(100000f, explosionPos, m_Radius, 500000f);
-
-                var randomTorque = new Vector3(
-                    Random.Range(-200f, 200f),
-                    Random.Range(-500f, 500f), 
-                    Random.Range(-200f, 200f));
-
-                hitRigidBody.AddTorque(randomTorque);
-            }
-
-            if (hit.TryGetComponent(out Health health))
-            {
-                health.Damage(21f, explosionPos);
-            }
-        }
-
-        SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
-        Deactivate();
     }
 }

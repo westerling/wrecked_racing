@@ -30,6 +30,11 @@ public class Rifle : TargetWeapon
                 {
                     health.Damage(8, hit.point);
                 }
+
+                if (hit.collider.gameObject.TryGetComponent(out ResettableExplodingObject explodingObject))
+                {
+                    explodingObject.ActivateObject();
+                }
             }
         }
     }
