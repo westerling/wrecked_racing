@@ -54,7 +54,8 @@ public class Airstrike : MonoBehaviour
         var rocket = GetGameObjectFromPool(AmmunitionType.HomingMissile);
         
         activeMissile = true;
-
+        m_AimSight.ResetTransforms();
+        
         if (rocket.TryGetComponent(out HomingMissile homingMissile))
         {
             homingMissile.ActivateMissile(cameraTransform, target.transform, target.CurrentSpeed, target.Stats.TopSpeed);
