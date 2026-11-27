@@ -27,6 +27,7 @@ public class AimSight : MonoBehaviour
     private float m_OpenDistance = 20f;
     private float m_ClosedDistance = 5f;
 
+    private float m_AimAssistMultiplier = 0.6f;
     private float m_AimMaxSpeed = 350f;
 
     private Vector2 m_AimInput;
@@ -36,7 +37,7 @@ public class AimSight : MonoBehaviour
 
     private PlayerCar m_Target;
     private float m_TargetTimer;
-    private const float LOCK_ON_TIME = 1f;
+    private const float LOCK_ON_TIME = 0.6f;
 
     public bool LockedIn
     {
@@ -57,6 +58,18 @@ public class AimSight : MonoBehaviour
 
     private void Awake()
     {
+        SetupAim();
+    }
+    
+    private void Update()
+    {
+        MoveAim();
+        CheckTarget();
+        UpdateSights();
+    }
+    
+    private void SetupAim()
+    {
         if (gameObject.TryGetComponent(out RectTransform rectTransform))
         {
             m_RectTransform = rectTransform;
@@ -66,9 +79,11 @@ public class AimSight : MonoBehaviour
             Debug.LogError("No Rect Transform found on Gameobject");
         }
 
+        m_AimPosition = new Vector2(Screen.width / 2f, Screen.height / 2f);
+                
         ResetTransforms();
     }
-
+    
     private void ResetTransforms()
     {
         SetAimProgress(0);
@@ -76,13 +91,6 @@ public class AimSight : MonoBehaviour
         LockedIn = false;
         ToggleSights();
         m_TargetTimer = 0f;
-    }
-
-    private void Update()
-    {
-        MoveAim();
-        CheckTarget();
-        UpdateSights();
     }
 
     public void SetColor(Color color)
@@ -105,7 +113,13 @@ public class AimSight : MonoBehaviour
     private void MoveAim()
     {
         var input = Vector2.ClampMagnitude(AimInput, 1f);
+        var speed = m_AimMaxSpeed;
 
+        if (Target != null)
+        {
+            speed *= m_AimAssistMultiplier;
+        }
+        
         m_AimPosition += m_AimMaxSpeed * Time.deltaTime * input;
 
         m_AimPosition.x = Mathf.Clamp(m_AimPosition.x, 0f, Screen.width);
