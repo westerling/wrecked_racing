@@ -84,7 +84,7 @@ public class AimSight : MonoBehaviour
         ResetTransforms();
     }
     
-    private void ResetTransforms()
+    public void ResetTransforms()
     {
         SetAimProgress(0);
         Target = null;
