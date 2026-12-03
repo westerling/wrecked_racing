@@ -28,12 +28,12 @@ public class Rifle : TargetWeapon
 
                 if (hit.collider.TryGetComponent(out Health health))
                 {
-                    health.Damage(8, hit.point);
+                    health.Damage(12, hit.point);
                 }
 
-                if (hit.collider.gameObject.TryGetComponent(out ResettableExplodingObject explodingObject))
+                if (hit.collider.gameObject.TryGetComponent(out IExploding exploding))
                 {
-                    explodingObject.ActivateObject();
+                    exploding.Explode();
                 }
             }
         }

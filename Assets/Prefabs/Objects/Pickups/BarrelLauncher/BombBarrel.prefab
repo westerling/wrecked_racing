@@ -48,8 +48,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Radius: 5
-  m_Power: 100000
-  m_AudioSource: {fileID: 0}
+  m_MaxDamage: 50
+  m_Power: 14000
+  m_UpwardsModifier: 2.5
   m_ExplosionSound: {fileID: 11400000, guid: 6721c201e4db76342bbd413e06196073, type: 2}
 --- !u!65 &2156282460607768760
 BoxCollider:

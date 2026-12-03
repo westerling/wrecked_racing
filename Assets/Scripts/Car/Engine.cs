@@ -41,7 +41,7 @@ public class Engine : InputComponent
             SoundFxManager.Current.PlaySoundClip(m_ExplosionSound, transform);
         }
 
-        if (healthRatio < 0.25f)
+        if (healthRatio < 0.1f)
         {
             if (!m_Flames.activeSelf)
             {

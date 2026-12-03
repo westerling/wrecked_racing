@@ -112,7 +112,7 @@ public class PlayerCar : Car
         {
             m_Timer += Time.deltaTime;
 
-            if (m_Timer >= 5)
+            if (m_Timer >= 50000)
             {
                 Health.Damage(float.MaxValue, transform.position);
                 m_Timer = 0;

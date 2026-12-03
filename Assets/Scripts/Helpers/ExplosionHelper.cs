@@ -16,16 +16,14 @@ public static class ExplosionHelper
 
         foreach (var hit in colliders)
         {
-            if (hit.TryGetComponent(out Rigidbody hitRigidBody))
+            if (hit.TryGetComponent(out IExploding exploding))
             {
-                hitRigidBody.AddExplosionForce(explosionForce, explosionOrigin, radius, upwardsModifier);
+                if (hit.gameObject.transform == transformOrigin)
+                {
+                    continue;
+                }
 
-                var randomTorque = new Vector3(
-                    Random.Range(-200f, 200f),
-                    Random.Range(-500f, 500f),
-                    Random.Range(-200f, 200f));
-
-                hitRigidBody.AddTorque(randomTorque);
+                exploding.Explode(0.1f, 0.3f);
             }
 
             if (hit.TryGetComponent(out Health health))
@@ -35,14 +33,16 @@ public static class ExplosionHelper
                 health.Damage(damage, radius, distance);
             }
 
-            if (hit.TryGetComponent(out ResettableExplodingObject explodingObject))
+            if (hit.TryGetComponent(out Rigidbody rigidBody))
             {
-                if (explodingObject.transform == transformOrigin)
-                {
-                    return;
-                }
+                rigidBody.AddExplosionForce(explosionForce, explosionOrigin, radius, upwardsModifier, ForceMode.Impulse);
 
-                explodingObject.ActivateObject();
+                var randomTorque = new Vector3(
+                    Random.Range(-200f, 200f),
+                    Random.Range(-500f, 500f),
+                    Random.Range(-200f, 200f));
+
+                rigidBody.AddTorque(randomTorque);
             }
         }
     }

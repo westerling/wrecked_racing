@@ -99,7 +99,9 @@ MonoBehaviour:
   m_Rigidbody: {fileID: 8439699290866381125}
   m_RocketTrailOrigin: {fileID: 2288216832069785621}
   m_Radius: 5
-  m_Power: 100000
+  m_MaxDamage: 50
+  m_Power: 12000
+  m_UpwardsModifier: 2.5
   m_ExplosionSound: {fileID: 11400000, guid: 6721c201e4db76342bbd413e06196073, type: 2}
   m_TrailSound: {fileID: 11400000, guid: a30a3d9513107654da51d2929129be0b, type: 2}
 --- !u!1 &4805461189631454341

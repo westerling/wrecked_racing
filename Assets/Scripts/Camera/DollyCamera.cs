@@ -12,7 +12,7 @@ public class DollyCamera : BaseCamera
     private float m_TurnAheadDistance = 5f;
     private float m_OffsetSmoothSpeed = 5f;
 
-    private Vector3 m_BaseOffset = new Vector3(0f, 40f, -40f);
+    private Vector3 m_BaseOffset = new Vector3(0f, 32f, -32f);
     private Vector3 m_DynamicOffset;
 
     private Transform m_Leader;

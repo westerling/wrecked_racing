@@ -154,7 +154,6 @@ public class CameraControl : MonoBehaviour
 
     private void OnRaceStatusChanged(RaceStatus raceStatus)
     {
-        Debug.Log(raceStatus);
         switch (raceStatus)
         {
             case RaceStatus.Countdown:

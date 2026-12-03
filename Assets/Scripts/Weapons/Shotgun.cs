@@ -39,9 +39,9 @@ public class Shotgun : Weapon
                         health.Damage(2f, hit.point);
                     }
 
-                    if (hit.collider.gameObject.TryGetComponent(out ResettableExplodingObject explodingObject))
+                    if (hit.collider.gameObject.TryGetComponent(out IExploding exploding))
                     {
-                        explodingObject.ActivateObject();
+                        exploding.Explode();
                     }
                 }
             }

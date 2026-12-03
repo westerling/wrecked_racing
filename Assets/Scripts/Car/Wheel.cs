@@ -202,7 +202,12 @@ public class Wheel : CarComponent
             AddNewTrailRenderer();   
         }
 
-        m_TrailRenderer.EmitTrail(combinedSlip > slipThreshold);
+        if (!emitTrail)
+        {
+            emitTrail = combinedSlip > slipThreshold;
+        }
+
+        m_TrailRenderer.EmitTrail(emitTrail);
     }
 
     private void AddOrRefreshStickySurface(WheelSurfaceData surface)

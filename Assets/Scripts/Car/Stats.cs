@@ -41,12 +41,16 @@ public class Stats
 
     [Header("Chassi")]
     [SerializeField]
+    [Range(100f, 2500f)]
+    private float m_Mass = 500f;
+
+    [SerializeField]
     [Range(0f, 10f)]
     private float m_DragCoefficient = 1f;
 
-    [Range(0f, 100f)]
+    [Range(25f, 250f)]
     [SerializeField]
-    private float m_HealthPoints = 50f;
+    private float m_HealthPoints = 100f;
 
     [SerializeField]
     [Range(0f, 5f)]
@@ -123,5 +127,10 @@ public class Stats
     public Sprite Image
     {
         get => m_Image;
+    }
+
+    public float Mass
+    {
+        get => m_Mass;
     }
 }

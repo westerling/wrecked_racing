@@ -107,6 +107,7 @@ public class Car : MonoBehaviour
     protected virtual void Awake()
     {
         Rigidbody.centerOfMass = m_CenterOfMass.localPosition;
+        Rigidbody.mass = Stats.Mass;
 
         GetWheels();
     }

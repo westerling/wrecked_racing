@@ -303,7 +303,7 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 350
+        value: 700
         inSlope: 55.320087
         outSlope: 55.320087
         tangentMode: 0
@@ -311,8 +311,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0.4041694
       - serializedVersion: 3
-        time: 0.49169287
-        value: 410.63135
+        time: 0.5
+        value: 820
         inSlope: 0.1483263
         outSlope: 0.1483263
         tangentMode: 0
@@ -321,7 +321,7 @@ MonoBehaviour:
         outWeight: 1
       - serializedVersion: 3
         time: 1
-        value: 400
+        value: 800
         inSlope: -4.014486
         outSlope: -4.014486
         tangentMode: 0
@@ -463,8 +463,9 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    m_Mass: 1050
     m_DragCoefficient: 0.63
-    m_HealthPoints: 78
+    m_HealthPoints: 150
     m_Downforce: 0.46
     m_EngineSound: {fileID: 0}
   m_Health: {fileID: 5444383200223937931}
@@ -895,6 +896,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4519415207031102183, guid: 8796b1d8101f73d42a5c6be6339f4436, type: 3}
+      propertyPath: m_SuspensionSpring.damper
+      value: 9000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4519415207031102183, guid: 8796b1d8101f73d42a5c6be6339f4436, type: 3}
+      propertyPath: m_SuspensionSpring.spring
+      value: 70000
+      objectReference: {fileID: 0}
     - target: {fileID: 9169017121210832843, guid: 8796b1d8101f73d42a5c6be6339f4436, type: 3}
       propertyPath: m_Name
       value: Wheel_FL
@@ -935,6 +944,14 @@ PrefabInstance:
     - target: {fileID: 7219603486153848125, guid: 0534c85efa8599c488bad3ceb4676a97, type: 3}
       propertyPath: m_Center.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219603486153848125, guid: 0534c85efa8599c488bad3ceb4676a97, type: 3}
+      propertyPath: m_SuspensionSpring.damper
+      value: 9000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219603486153848125, guid: 0534c85efa8599c488bad3ceb4676a97, type: 3}
+      propertyPath: m_SuspensionSpring.spring
+      value: 70000
       objectReference: {fileID: 0}
     - target: {fileID: 9092533405651319674, guid: 0534c85efa8599c488bad3ceb4676a97, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1060,6 +1077,14 @@ PrefabInstance:
     - target: {fileID: 7509677163117355076, guid: 350d68b9bfa621741bfe60a688443124, type: 3}
       propertyPath: m_Center.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509677163117355076, guid: 350d68b9bfa621741bfe60a688443124, type: 3}
+      propertyPath: m_SuspensionSpring.damper
+      value: 9000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509677163117355076, guid: 350d68b9bfa621741bfe60a688443124, type: 3}
+      propertyPath: m_SuspensionSpring.spring
+      value: 70000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1279,6 +1304,14 @@ PrefabInstance:
     - target: {fileID: 8836522611507946444, guid: 3fb4765cb6c133249942e99b7d633155, type: 3}
       propertyPath: m_Center.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8836522611507946444, guid: 3fb4765cb6c133249942e99b7d633155, type: 3}
+      propertyPath: m_SuspensionSpring.damper
+      value: 9000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8836522611507946444, guid: 3fb4765cb6c133249942e99b7d633155, type: 3}
+      propertyPath: m_SuspensionSpring.spring
+      value: 70000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

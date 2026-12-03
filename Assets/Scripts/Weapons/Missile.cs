@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class Missile : Ammunition
@@ -17,13 +18,13 @@ public abstract class Missile : Ammunition
     private float m_Radius = 5f;
 
     [SerializeField]
-    private float m_MaxDamage = 50;
+    private float m_MaxDamage = 100;
 
     [SerializeField]
-    private float m_Power = 100000f;
+    private float m_Power = 12000f;
 
     [SerializeField]
-    private float m_UpwardsModifier = 5000f;
+    private float m_UpwardsModifier = 2.5f;
 
     [Header("Sounds")]
     [SerializeField]
@@ -34,6 +35,8 @@ public abstract class Missile : Ammunition
 
     private GameObject m_RocketTrail;
 
+    private float m_MaxTime = 20f;
+    private float m_Timer;
     private bool m_Exploded = false;
     private bool m_Active;
     private float m_Speed;
@@ -80,6 +83,26 @@ public abstract class Missile : Ammunition
     {
         get => m_Exploded;
         set => m_Exploded = value;
+    }
+
+    private void OnEnable()
+    {
+        m_Timer = m_MaxTime;
+    }
+
+    private void Update()
+    {
+        UpdateTimer();
+    }
+
+    private void UpdateTimer()
+    {
+        m_Timer -= Time.deltaTime;
+
+        if (m_Timer <= 0)
+        {
+            Explode();
+        }
     }
 
     private void FixedUpdate()

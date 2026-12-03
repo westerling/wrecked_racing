@@ -42,7 +42,6 @@ public class Bullet : Ammunition
 
         if ((LayerMasks.ShootableLayerMask & layerMask) != 0)
         {
-            Debug.Log(other.gameObject);
             Deactivate();
         }
     }

@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7600973032772784681, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6704817664873631307, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -93,13 +93,7 @@ PrefabInstance:
       addedObject: {fileID: 6397280713271391950}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1046611998726666660}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 4625066408623554265}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3080380332620504652}
   m_SourcePrefab: {fileID: 100100000, guid: 66512de96ccfe6447915951c6a9c20ba, type: 3}
 --- !u!1 &486207634574140732 stripped
 GameObject:
@@ -128,41 +122,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be17e1d9ea3d62648b611c02d41c8304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResettableMine
-  m_RigidBody: {fileID: 1046611998726666660}
+  m_RigidBody: {fileID: 0}
   m_Radius: 15
-  m_MaxDamage: 50
-  m_Power: 30000
-  m_UpwardsModifier: 50000
+  m_MaxDamage: 75
+  m_Power: 10000
+  m_UpwardsModifier: 2.5
   m_ExplosionSound: {fileID: 11400000, guid: 6721c201e4db76342bbd413e06196073, type: 2}
   m_RedLight: {fileID: 1237739553863942980}
   m_NeutralLight: {fileID: 486207634574140732}
---- !u!54 &1046611998726666660
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6188900678223878193}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!65 &4625066408623554265
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -182,26 +149,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1, z: 1.5}
-  m_Center: {x: 0, y: 0.5, z: 0}
---- !u!65 &3080380332620504652
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6188900678223878193}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 0.5, z: 1}
-  m_Center: {x: 0, y: 0.24, z: 0}
+  m_Size: {x: 1, y: 1.5, z: 1}
+  m_Center: {x: 0, y: 0.75, z: 0}

@@ -27,7 +27,7 @@ public class ResettableMine : ResettableExplodingObject
     {
         if (other.TryGetComponent(out Car _))
         {
-            ActivateObject();
+            Explode();
         }
     }
 }

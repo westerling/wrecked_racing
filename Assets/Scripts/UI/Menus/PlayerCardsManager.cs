@@ -78,7 +78,7 @@ public class PlayerCardsManager : MonoBehaviour
     {
         if (m_ActivePlayers.Contains(player))
         {
-            Debug.Log("player already active");
+            Debug.LogWarning("player already active");
             return false;
         }
 
@@ -106,7 +106,7 @@ public class PlayerCardsManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("No free cards");
+            Debug.LogWarning("No free cards");
         }
 
         return false;

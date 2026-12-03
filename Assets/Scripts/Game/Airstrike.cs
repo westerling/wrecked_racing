@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class Airstrike : MonoBehaviour
@@ -106,9 +106,18 @@ public class Airstrike : MonoBehaviour
                 ToggleAirstrikeUI(false);
                 break;
             case CarStatus.Inactive:
-                ToggleAirstrikeUI(true);
+                if (m_RaceStatus == RaceStatus.Race)
+                {
+                    StartCoroutine(EnableAirstrikeEnumerator());
+                }
                 break;
         }
+    }
+
+    private IEnumerator EnableAirstrikeEnumerator()
+    {
+        yield return new WaitForSeconds(0.5f);
+        ToggleAirstrikeUI(true);
     }
 
     private void OnRaceStatusChanged(RaceStatus raceStatus)

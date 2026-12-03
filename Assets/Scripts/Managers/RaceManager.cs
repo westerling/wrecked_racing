@@ -40,7 +40,7 @@ public class RaceManager : MonoBehaviour
     private Checkpoint m_LastCheckpoint;
     private Checkpoint m_StartCheckpoint;
     private RaceSettings m_RaceSettings;
-    private List<PlayerCar> m_AllCars = new List<PlayerCar>();
+    private List<PlayerCar> m_Cars = new List<PlayerCar>();
     private List<PlayerCar> m_ActiveCars = new List<PlayerCar>();
     private List<PlayerCar> m_DeathPool = new List<PlayerCar>();
     private GameObject m_Camera;
@@ -48,8 +48,8 @@ public class RaceManager : MonoBehaviour
 
     public List<PlayerCar> Cars 
     {
-        get => m_AllCars; 
-        private set => m_AllCars = value; 
+        get => m_Cars;
+        private set => m_Cars = value; 
     }
 
     public GameObject Leader
@@ -130,7 +130,7 @@ public class RaceManager : MonoBehaviour
 
     private void SetStartPoints()
     {
-        PointsManager.Current.SetStartPoints(m_AllCars);
+        PointsManager.Current.SetStartPoints(Cars);
     }
 
     private void Update()
@@ -200,8 +200,8 @@ public class RaceManager : MonoBehaviour
             return;
         }
 
-        if (m_AllCars.Count() == 1 
-            || m_AllCars.Count() == 2)
+        if (Cars.Count() == 1 
+            || Cars.Count() == 2)
         {
             if (m_ActiveCars.Count < 1)
             {
@@ -235,9 +235,9 @@ public class RaceManager : MonoBehaviour
             return m_ActiveCars.FirstOrDefault().gameObject;
         }
 
-        if (m_AllCars.Any())
+        if (Cars.Any())
         {
-            return m_AllCars.FirstOrDefault().gameObject;
+            return m_Cars.FirstOrDefault().gameObject;
         }
 
         return null;
@@ -351,7 +351,7 @@ public class RaceManager : MonoBehaviour
 
     private void AddListeners()
     {
-        foreach (var car in m_AllCars)
+        foreach (var car in Cars)
         {
             car.Health.CarHealthStatus += OnCarStatusChanged;
         }
@@ -402,7 +402,7 @@ public class RaceManager : MonoBehaviour
     {
         m_DeathPool.Clear();
         m_ActiveCars.Clear();
-        m_ActiveCars.AddRange(m_AllCars);
+        m_ActiveCars.AddRange(Cars);
     }
 
     private void ResetCarHealth()
@@ -533,7 +533,7 @@ public class RaceManager : MonoBehaviour
 
     private void RemoveListeners()
     {
-        foreach (var car in m_AllCars)
+        foreach (var car in Cars)
         {
             if (car != null)
             {

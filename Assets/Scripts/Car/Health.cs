@@ -33,6 +33,11 @@ public class Health : CarComponent
 
     public void Damage(float amount, Vector3 hitPosition)
     {
+        if (m_CarStatus == CarStatus.Inactive)
+        {
+            return;
+        }
+
         var damageZone = GetDamageZone(hitPosition);
 
         UpdateHealth(amount);
@@ -43,6 +48,11 @@ public class Health : CarComponent
 
     public void Damage(float maxDamage, float explosionRadius, float distance)
     {
+        if (m_CarStatus == CarStatus.Inactive)
+        {
+            return;
+        }
+
         var distanceRatio = distance / explosionRadius;
         var minDamage = maxDamage / 10;
 
@@ -56,12 +66,12 @@ public class Health : CarComponent
         {
             UpdateDamageZone(damageZone, amount);
         }
+
+        CheckDamage();
     }
 
     private void UpdateHealth(float amount)
     {
-        Debug.Log(amount);
-
         HealthPoints -= amount;
         var healthRatio = HealthPoints / Car.Stats.HealthPoints;
         CarHealthChanged?.Invoke(HealthPoints, healthRatio);
@@ -127,6 +137,7 @@ public class Health : CarComponent
             if (HealthPoints <= 0)
             {
                 m_CarStatus = CarStatus.Inactive;
+                
                 Explode();
                 
                 if (Car is PlayerCar playerCar)
