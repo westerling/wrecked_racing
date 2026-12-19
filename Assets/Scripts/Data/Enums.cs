@@ -183,7 +183,9 @@ public enum SurfaceType
     Sand,
     Grass,
     Ice,
-    Oil
+    Oil,
+    Wood,
+    Rock
 }
 
 public enum InputType

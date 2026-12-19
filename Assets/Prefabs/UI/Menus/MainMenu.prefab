@@ -286,13 +286,13 @@ MonoBehaviour:
   m_ButtonSelectedEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6743205470111068617}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
+      - m_Target: {fileID: 4690286757181341943}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: ExitGame
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -672,6 +672,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 193f34534356f914d96db6d71bffcfda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  m_MenuType: 0
   m_MenuMusic:
   - {fileID: 8300000, guid: e39f8486e3ab02547b9537e4213db88a, type: 3}
   m_StartSelection: {fileID: 5071377484927094487}

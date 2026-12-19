@@ -1503,8 +1503,8 @@ MonoBehaviour:
     m_TrackDescription: Between skrapers
     m_TrackImage: {fileID: 21300000, guid: 0352e2bd74b32454887e38ef0c680c5c, type: 3}
     m_SceneIndex: 2
-  - m_TrackName: City Highway
-    m_TrackDescription: Highway revisited
+  - m_TrackName: Camping
+    m_TrackDescription: Camping is fun
     m_TrackImage: {fileID: 21300000, guid: 561a0953731bbf84cb0b864f3aeed60a, type: 3}
     m_SceneIndex: 3
   - m_TrackName: Frozen Harbour

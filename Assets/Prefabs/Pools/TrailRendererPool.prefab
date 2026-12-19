@@ -59,3 +59,7 @@ MonoBehaviour:
     m_Amount: 64
   - m_ObjectToPool: {fileID: 9014327990658390055, guid: 3101a71a9b97466489c273f6950d6e7d, type: 3}
     m_Amount: 32
+  - m_ObjectToPool: {fileID: 9014327990658390055, guid: 68e97e51c0a809e4fbf9fa41f532a4c1, type: 3}
+    m_Amount: 32
+  - m_ObjectToPool: {fileID: 9014327990658390055, guid: f357ff87cdb79a946b763f2e2a999c89, type: 3}
+    m_Amount: 32
